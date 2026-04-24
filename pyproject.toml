@@ -1,0 +1,43 @@
+[project]
+name = "darioriverat-pth-attack"
+version = "0.1.0"
+description = "Small sandbox project to experiment with Python `.pth` file behavior."
+authors = [
+  { name="Dario Rivera", email="fermius.us@gmail.com" },
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.2.2",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+darioriverat-pth-attack = "darioriverat_pth_attack.greeter:main"
+
+[dependency-groups]
+dev = [
+    "build>=1.4.4",
+    "pyinstaller>=6.16.0",
+    "twine>=6.2.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/darioriverat_pth_attack"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"sandbox_startup.pth" = "sandbox_startup.pth"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/darioriverat_pth_attack",
+    "sandbox_startup.pth",
+    "README.md",
+]
